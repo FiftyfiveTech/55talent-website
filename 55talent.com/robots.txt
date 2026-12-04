@@ -1,0 +1,27 @@
+# 55talent.com
+User-agent: *
+Allow: /
+Disallow: /assets/profiles-detail.json
+
+# Search and AI assistants are welcome
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# AI-readable summary: https://55talent.com/llms.txt
+Sitemap: https://55talent.com/sitemap.xml

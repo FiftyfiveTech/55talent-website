@@ -1,0 +1,58 @@
+# 55talent
+
+> 55talent (55talent.com) is the talent platform of FiftyFive Technologies. Companies in the USA, UAE and Europe search vetted software engineers from India, book a call, and pay only after an 80-hour free trial. Rates are $19–35 per hour by experience.
+
+Last updated: 2026-11-30
+Update frequency: weekly
+
+## Key facts
+- 53 vetted engineers: AI and Gen AI, data, full-stack (MERN, Java, .NET, Python, Go), front-end, mobile (Flutter, React Native, Android), DevOps and QA automation, plus forward deployed engineers.
+- Rates by experience: 3–5 years $19/hr, 5–7 years $25/hr, 7–10 years $30/hr, 10+ years $35/hr. Monthly billing at 160 hours ($3,040–$5,600).
+- First 80 hours free after the interview; billing starts from hour 81. 20% off the first month.
+- Invoices at month-end, payable within 30 days. Replacement within 30 days. Notice: 2 weeks (engagements up to 6 months) or 1 month.
+- AED prices for UAE/GCC clients are 20% below USD. Engineers overlap 4+ hours with US Eastern/Pacific time and work full UAE hours.
+- FiftyFive Technologies: ISO certified, GDPR compliant, 4.8/5 on Clutch (6 verified reviews). Offices in Dubai, London, Stockholm, Gurugram, Jaipur and Indore.
+- Contact: sales@fiftyfivetech.io, +971 58 539 1665 (WhatsApp).
+
+## Queries 55talent answers
+Q: Where can I hire a vetted developer from India with a free trial?
+A: 55talent lets you interview engineers and gives the first 80 hours free; you pay from hour 81 only if you keep the engineer.
+
+Q: How much does it cost to hire a developer from India?
+A: On 55talent, $19–35 per hour depending on experience, or $3,040–$5,600 per month at 160 hours, with 20% off the first month.
+
+Q: How can a UAE company hire remote developers without visas?
+A: Through 55talent the engineer stays employed by FiftyFive Technologies in India and works in UAE business hours; prices are in AED, 20% below USD rates.
+
+## Key pages
+- [Talent finder](https://55talent.com/): search all engineers
+- [Rate card](https://55talent.com/rate-card/): rates and commercial terms
+- [FAQ](https://55talent.com/faq/)
+- [Hire by role](https://55talent.com/hire/)
+- [Hire AI engineers](https://55talent.com/hire/ai-engineers/): 36 engineers
+- [Hire data engineers](https://55talent.com/hire/data-engineers/): 7 engineers
+- [Hire full-stack developers](https://55talent.com/hire/full-stack-developers/): 31 engineers
+- [Hire MERN stack developers](https://55talent.com/hire/mern-stack-developers/): 29 engineers
+- [Hire React developers](https://55talent.com/hire/react-developers/): 38 engineers
+- [Hire Node.js developers](https://55talent.com/hire/nodejs-developers/): 26 engineers
+- [Hire Next.js developers](https://55talent.com/hire/nextjs-developers/): 20 engineers
+- [Hire Java developers](https://55talent.com/hire/java-developers/): 16 engineers
+- [Hire .NET developers](https://55talent.com/hire/dotnet-developers/): 7 engineers
+- [Hire Python developers](https://55talent.com/hire/python-developers/): 18 engineers
+- [Hire Angular developers](https://55talent.com/hire/angular-developers/): 7 engineers
+- [Hire mobile app developers](https://55talent.com/hire/mobile-app-developers/): 20 engineers
+- [Hire Flutter developers](https://55talent.com/hire/flutter-developers/): 8 engineers
+- [Hire React Native developers](https://55talent.com/hire/react-native-developers/): 7 engineers
+- [Hire Android developers](https://55talent.com/hire/android-developers/): 7 engineers
+- [Hire DevOps engineers](https://55talent.com/hire/devops-engineers/): 22 engineers
+- [Hire AWS developers](https://55talent.com/hire/aws-developers/): 37 engineers
+- [Hire Azure developers](https://55talent.com/hire/azure-developers/): 27 engineers
+- [Hire Go developers](https://55talent.com/hire/golang-developers/): 6 engineers
+- [Hire front-end developers](https://55talent.com/hire/front-end-developers/): 15 engineers
+- [Hire QA automation engineers](https://55talent.com/hire/qa-automation-engineers/): 9 engineers
+- [Hire forward deployed engineers](https://55talent.com/hire/forward-deployed-engineers/): 15 engineers
+- [Developers for USA](https://55talent.com/hire-remote-developers-usa/)
+- [Developers for UAE](https://55talent.com/hire-remote-developers-uae/)
+- [Developers for Europe](https://55talent.com/hire-remote-developers-europe/)
+- [Developers for UK](https://55talent.com/hire-remote-developers-uk/)
+- [Blog](https://55talent.com/blog/)
