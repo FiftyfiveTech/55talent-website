@@ -1,0 +1,82 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+55talent.com is a static marketing site for FiftyFive Technologies' engineer-hiring service: plain HTML, CSS and
+vanilla JS with no framework, no package.json, no build tool and no test suite. It is served by nginx from a Docker
+image and deployed on Kubeship. `LAUNCH-GUIDE.md` describes the original Cloudflare Pages launch plan and the SEO
+work; its hosting steps are superseded by the Docker/Kubeship setup below.
+
+Repo: `github.com/FiftyfiveTech/55talent-website` (private). Work only in this repo; do not touch other repos in the org.
+
+## Commands
+
+```bash
+# Build and run exactly what production runs (port 8080 inside the container)
+docker build -t 55talent:local .
+docker run --rm -p 8081:8080 --read-only --tmpfs /tmp --cap-drop ALL 55talent:local
+# then http://127.0.0.1:8081/ ; health: /healthz returns "ok"
+
+# Check the nginx config inside the built image
+docker run --rm 55talent:local nginx -t
+```
+
+In Git Bash on Windows, prefix `docker run ... --tmpfs /tmp` with `MSYS_NO_PATHCONV=1`, or `/tmp` is rewritten to a
+Windows path.
+
+There is no linter or test runner. After changing pages, check by crawling the running container: every URL in
+`sitemap.xml` and every internal `href`/`src` should return 200, and the `application/ld+json` blocks must parse as JSON.
+Open the site in a browser with the console visible to catch Content-Security-Policy violations.
+
+## Layout
+
+- `55talent.com/`: the site root. Every page is `<path>/index.html` (clean URLs such as `/hire/ai-engineers/`).
+  `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` sit at the root.
+- `55talent.com/_headers`: Cloudflare/Netlify header rules. **Not used in production**: the Dockerfile deletes it, and
+  its rules are reproduced in `nginx/`. Keep the two in step if either changes.
+- `nginx/nginx.conf`: main config for running as uid 101 (pid and temp files in `/tmp`, small body and header limits).
+- `nginx/default.conf`: the site. `www.55talent.com` 301s to `https://55talent.com`, GET/HEAD only (else 405),
+  dotfiles 404 except `/.well-known/`, `absolute_redirect off` (so redirects behind the ingress don't leak `:8080`),
+  `gzip_static`, cache rules for `/assets/`.
+- `nginx/security-headers.conf`: CSP, HSTS and the other headers. It is `include`d in **every** `location`, because a
+  location with its own `add_header` drops the server-level ones. A new `location` must include it too.
+- `Dockerfile`: stage 1 (alpine) deletes `_headers` and writes `.gz` copies of text files over 1 KB; stage 2 is the
+  official `nginx:<version>-alpine<ver>-slim` image run as `USER 101`. The nginx version is pinned to a release
+  that is clear of every advisory on nginx.org/en/security_advisories.html; re-check that page when bumping it.
+  `nginxinc/nginx-unprivileged` was dropped because it lagged behind patched releases.
+
+## How the pages work
+
+- **Content pages** (role, region, rate card, FAQ, blog) load `assets/config.js` and `assets/common.js`. Prices are
+  written in USD in the HTML on elements with `data-hr` (hourly rate), optionally `data-mul` / `data-disc`, and
+  `common.js` repaints them in USD, EUR or AED. The currency comes from `localStorage["ft-cur"]`, else the page's
+  `<html data-cur>`, else the visitor's time zone.
+- **Home page** (`index.html`) is the talent finder: it also loads `assets/profiles.js` (`window.FT_DATA`, the
+  engineer list) and `assets/finder.js` (filters, profile modal, lead and booking forms). The 53 engineer cards are
+  also pre-rendered in the HTML for search engines, so the profile data exists in two places.
+- **Profile details** are fetched lazily from `assets/profiles-detail.json`, keyed by profile id (`FT-xxxx`).
+- **Leads**: `finder.js` POSTs form data to `SITE_CONFIG.leadEndpoint` in `assets/config.js` (FormSubmit, which
+  emails the sales inbox). `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links. Do not submit the
+  forms while testing: they send real email.
+- The "unlock profile" gate (`localStorage["ft-unlock"]`) is client-side only. All profile data is public in the
+  JSON and JS files; it is not an access control.
+
+## Things that must stay in sync
+
+- **Currency rates** are hard-coded twice: `FX` in `common.js` and in `finder.js`.
+- **Hourly rates**: `TIERS` in `finder.js` (experience-based: $19/$25/$30/$35) and the `data-hr` values on the
+  rate card and role pages (skill-based) disagree, e.g. 3–5 years is $19 on the cards and $21 on the rate card.
+  This is a known open business decision; don't "fix" it without being told which is right.
+- **Profiles**: changing an engineer means `profiles.js`, `profiles-detail.json`, the pre-rendered cards in
+  `index.html`, and counts in page copy and `llms.txt`. Per `LAUNCH-GUIDE.md`, the site is regenerated as a whole
+  from the resource sheet rather than edited by hand.
+- **New page**: add it to `sitemap.xml`, give it a title, meta description, a canonical URL on `https://55talent.com`
+  matching its own path, Open Graph tags and JSON-LD like its siblings, and link it from the relevant hub page.
+- **New third-party origin** (script, font, image host, form endpoint): add it to the CSP in
+  `nginx/security-headers.conf`, or the browser blocks it. No inline `<script>` or `on*=` handlers: the CSP has
+  `script-src 'self'` (inline `style=""` attributes are allowed).
+
+## Known issue
+
+`robots.txt` disallows `/assets/profiles-detail.json` only under `User-agent: *`; the named crawler groups
+(Googlebot, GPTBot, ClaudeBot, ...) have their own `Allow: /` and so ignore that rule.
