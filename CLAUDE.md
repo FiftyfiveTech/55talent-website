@@ -35,6 +35,10 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 
 - `55talent.com/`: the site root. Every page is `<path>/index.html` (clean URLs such as `/hire/ai-engineers/`).
   `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` sit at the root.
+- `55talent.com/compare/`: comparison hub plus `toptal-alternatives/`, `55talent-vs-toptal/`, `55talent-vs-upwork/`.
+  Linked from the footer "Company" column on every page, from `/hire/` and from the USA page.
+- US-focused guides in `55talent.com/blog/`: `hire-developers-from-india-us-guide/`, `india-vs-latin-america-developers/`,
+  `staff-augmentation-vs-eor-vs-freelancers/`. `/hire-remote-developers-usa/` is the main US landing page.
 - `55talent.com/_headers`: Cloudflare/Netlify header rules. **Not used in production**: the Dockerfile deletes it, and
   its rules are reproduced in `nginx/`. Keep the two in step if either changes.
 - `nginx/nginx.conf`: main config for running as uid 101 (pid and temp files in `/tmp`, small body and header limits).
@@ -81,6 +85,10 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   from the resource sheet rather than edited by hand.
 - **New page**: add it to `sitemap.xml`, give it a title, meta description, a canonical URL on `https://55talent.com`
   matching its own path, Open Graph tags and JSON-LD like its siblings, and link it from the relevant hub page.
+- **Competitor and market facts** (Toptal, Upwork, Turing, Index.dev, CloudDevs, Lemon.io, Deel prices and trial terms;
+  the BLS US developer salary) appear on the `/compare/` pages, the three US guides and the USA page's "Four ways"
+  table. Each page lists its sources and the date checked (2026-12-07). Re-check them at least every 3 months and
+  update the dates; never state a competitor fact without a source.
 - **New third-party origin** (script, font, image host, form endpoint): add it to the CSP in
   `nginx/security-headers.conf`, or the browser blocks it. No inline `<script>` or `on*=` handlers: the CSP has
   `script-src 'self'` (inline `style=""` attributes are allowed).
@@ -101,6 +109,9 @@ change in the change log below: date, what changed, why.
   the home page showing the Popular chips and the industry and region options twice (requested by Abhishek Jangid).
 - 2026-12-07: `GUARDRAILS.md` section 5: every push now needs the changes shown to the human first (screenshots and a
   file list) and their explicit approval (requested by Abhishek Jangid).
+- 2026-12-07: US SEO: rewrote `/hire-remote-developers-usa/` (cost vs BLS salary, hiring models, US time zones,
+  contracting, US FAQs); added `/compare/` hub and 3 comparison pages; added 3 US guides to the blog; footer "Compare"
+  link on all pages; sitemap, `/blog/`, `/hire/` and `llms.txt` updated (requested by Abhishek Jangid).
 
 ## Known issue
 

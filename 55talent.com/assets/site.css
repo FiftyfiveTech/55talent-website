@@ -378,3 +378,7 @@ a.navtab{text-decoration:none;display:inline-block}
 .rc-facts b span{font-size:inherit;color:inherit}
 .article .crumbs ol{display:flex;padding:0;gap:6px}
 .article .crumbs li{font-size:13px;line-height:1.5}
+
+.srcs{margin:0;padding-left:22px;display:grid;gap:6px;font-size:14px;line-height:1.5}
+.srcs a{color:var(--accent);font-weight:500;word-break:break-word}
+.sources .note{font-size:13px}
