@@ -69,6 +69,7 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   below). The theme is blue: accent `#1d4ed8`, highlight `#3b82f6` on logo navy `#111c2c`. Avatar colours are listed in
   `AVC` in `finder.js` and are also baked into the pre-rendered SVG avatars on content pages. `assets/og-image.png`
   (the social share picture) uses the same colours. The logo PNGs keep their original mint mark.
+  Exception: the "80 hrs free" tag on engineer cards (`.fact.free`) is orange `#c2410c` with white text.
 - The home page's industry and region dropdowns and "Popular" chips are pre-rendered and then rebuilt by `finder.js`,
   which clears them first (otherwise they show twice).
 - The "unlock profile" gate (`localStorage["ft-unlock"]`) is client-side only. All profile data is public in the
@@ -83,6 +84,9 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 - **Profiles**: changing an engineer means `profiles.js`, `profiles-detail.json`, the pre-rendered cards in
   `index.html`, and counts in page copy and `llms.txt`. Per `LAUNCH-GUIDE.md`, the site is regenerated as a whole
   from the resource sheet rather than edited by hand.
+  Availability: every engineer is set to `"avail":"now"` ("Available now") in `profiles.js` and the pre-rendered
+  cards, at Abhishek's request (2026-12-07), because the sheet's Availability column is mostly empty. A regeneration
+  from the sheet would turn them back to "Ask for availability" unless the sheet is filled in or this rule is kept.
 - **New page**: add it to `sitemap.xml`, give it a title, meta description, a canonical URL on `https://55talent.com`
   matching its own path, Open Graph tags and JSON-LD like its siblings, and link it from the relevant hub page.
 - **Competitor and market facts** (Toptal, Upwork, Turing, Index.dev, CloudDevs, Lemon.io, Deel prices and trial terms;
@@ -112,6 +116,11 @@ change in the change log below: date, what changed, why.
 - 2026-12-07: US SEO: rewrote `/hire-remote-developers-usa/` (cost vs BLS salary, hiring models, US time zones,
   contracting, US FAQs); added `/compare/` hub and 3 comparison pages; added 3 US guides to the blog; footer "Compare"
   link on all pages; sitemap, `/blog/`, `/hire/` and `llms.txt` updated (requested by Abhishek Jangid).
+- 2026-12-07: All 53 engineers changed from "Ask for availability" to "Available now" (profiles.js and the pre-rendered
+  home-page cards) (requested by Abhishek Jangid).
+- 2026-12-07: "80 hrs free" tag on engineer cards changed to orange background with white text (requested by Abhishek Jangid).
+- 2026-12-07: FAQ accordions (`.faq` in site.css): question text on the left, chevron on the right that flips when open,
+  replacing the browser's default arrow in the corner (requested by Abhishek Jangid).
 
 ## Known issue
 
