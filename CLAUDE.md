@@ -56,8 +56,9 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 
 - **Content pages** (role, region, rate card, FAQ, blog) load `assets/config.js` and `assets/common.js`. Prices are
   written in USD in the HTML on elements with `data-hr` (hourly rate), optionally `data-mul` / `data-disc`, and
-  `common.js` repaints them in USD, EUR or AED. The currency comes from `localStorage["ft-cur"]`, else the page's
-  `<html data-cur>`, else the visitor's time zone.
+  `common.js` repaints them in USD, EUR or AED. The currency is chosen in the header dropdown (`<select class="cur">`,
+  on every page) and saved in `localStorage["ft-cur"]`; with no saved choice it is **USD** on every page (no time-zone or
+  per-page defaults any more).
 - **Home page** (`index.html`) is the talent finder: it also loads `assets/profiles.js` (`window.FT_DATA`, the
   engineer list) and `assets/finder.js` (filters, profile modal, lead and booking forms). The 53 engineer cards are
   also pre-rendered in the HTML for search engines, so the profile data exists in two places.
@@ -72,6 +73,12 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   Exception: the "80 hrs free" tag on engineer cards (`.fact.free`) is orange `#c2410c` with white text.
 - The home page's industry and region dropdowns and "Popular" chips are pre-rendered and then rebuilt by `finder.js`,
   which clears them first (otherwise they show twice).
+- **Search** in `finder.js` (`tok`, `wordHit`, `score`, `render`) needs **every** word to match a skill, title or
+  industry, as a **whole word**: "java" does not match "JavaScript"; "react" also matches "ReactJS", "developers" matches
+  "developer", and a word that exists nowhere as a whole word (e.g. "kube" while typing) matches word starts.
+  "react node" shows only engineers with both. Popular chips add words to the same query (`words()`), so they narrow results.
+  With "Best match" sorting, engineers whose job title matches every search word come first (e.g. Java Developers for
+  "java developer"), then others who list the skill.
 - The "unlock profile" gate (`localStorage["ft-unlock"]`) is client-side only. All profile data is public in the
   JSON and JS files; it is not an access control.
 
@@ -121,6 +128,11 @@ change in the change log below: date, what changed, why.
 - 2026-12-07: "80 hrs free" tag on engineer cards changed to orange background with white text (requested by Abhishek Jangid).
 - 2026-12-07: FAQ accordions (`.faq` in site.css): question text on the left, chevron on the right that flips when open,
   replacing the browser's default arrow in the corner (requested by Abhishek Jangid).
+- 2026-12-07: Finder search changed from any-word to all-words, whole-word matching, so "java developer" no longer shows
+  JavaScript/MERN developers (requested by Abhishek Jangid).
+- 2026-12-07: Search ranks engineers whose job title matches first. Header currency switch changed from three buttons to
+  a dropdown, USD selected by default everywhere; removed time-zone and per-page (UAE/Europe) currency defaults
+  (requested by Abhishek Jangid).
 
 ## Known issue
 

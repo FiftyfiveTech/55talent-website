@@ -30,7 +30,7 @@ const usd=n=>"$"+n.toLocaleString("en-US");
 /* --- currency: USD / EUR / AED --- */
 const FX={USD:{r:1,sym:"$"},EUR:{r:0.8956,sym:"€"},AED:{r:3.6725*0.8,sym:"AED "}};
 let CUR=""; try{CUR=localStorage.getItem("ft-cur")||"";}catch(e){}
-if(!FX[CUR]){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){} CUR=/^Europe\//.test(tz)?"EUR":/^Asia\/(Dubai|Muscat|Qatar|Riyadh|Bahrain|Kuwait)/.test(tz)?"AED":"USD";}
+if(!FX[CUR]) CUR="USD"; // USD unless the visitor picked another currency before
 const hrL=n=>Math.round(n*FX[CUR].r);
 const fmt=v=>FX[CUR].sym+v.toLocaleString("en-US");
 const hr=n=>fmt(hrL(n));
@@ -38,12 +38,12 @@ const mon=(n,d=1)=>fmt(Math.round(hrL(n)*HRS*d));
 function paint(){
   document.querySelectorAll("[data-hr]").forEach(el=>{el.textContent=fmt(Math.round(hrL(+el.dataset.hr)*(+(el.dataset.mul||1))*(+(el.dataset.disc||1))));});
   document.querySelectorAll("option[data-hrv]").forEach(o=>{o.textContent=`${o.dataset.lab} · ${hr(+o.dataset.hrv)}/hr`;});
-  document.querySelectorAll(".cur button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cur===CUR));
+  document.querySelectorAll("select.cur").forEach(sel=>{sel.value=CUR;});
   document.querySelectorAll(".fxnote").forEach(n=>n.hidden=CUR==="USD");
 }
 function setCur(c){CUR=c;try{localStorage.setItem("ft-cur",c);}catch(e){} paint();
   if(typeof window.onCur==="function")window.onCur();}
-document.addEventListener("click",e=>{const b=e.target.closest(".cur button");if(b)setCur(b.dataset.cur);});
+document.addEventListener("change",e=>{if(e.target.matches("select.cur"))setCur(e.target.value);});
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -59,23 +59,36 @@ function renderRoles(){
   $("#roles").innerHTML=all.map(([v,l,n])=>`<button type="button" role="tab" class="role" data-c="${esc(v)}" aria-selected="${state.cat===v}">${esc(l)} <span>${n}</span></button>`).join("");
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".role");if(!b)return;state.cat=b.dataset.c;render();});
-function terms(){return state.q.toLowerCase().split(/[\s,]+/).filter(Boolean)}
+// Search matches whole words, so "java" does not match "JavaScript". "react" also matches "ReactJS",
+// "developers" matches "developer", and a word that appears nowhere as a whole word (e.g. "kube" while typing)
+// falls back to matching the start of words.
+const tok=s=>String(s).toLowerCase().split(/[^a-z0-9+#]+/).filter(Boolean);
+P.forEach(p=>{p._tok=new Set([...p.skills,p.title,...p.ind].flatMap(tok));});
+const VOCAB=new Set(P.flatMap(p=>[...p._tok]));
+function terms(){return tok(state.q)}
+const words=()=>state.q.toLowerCase().split(/[\s,]+/).filter(Boolean); // whole typed words, for the chips
+function wordHit(set,w){
+  if(set.has(w)||set.has(w+"s")||set.has(w+"js")||(w.length>4&&w.endsWith("s")&&set.has(w.slice(0,-1)))) return true;
+  const whole=VOCAB.has(w)||VOCAB.has(w+"s")||VOCAB.has(w+"js")||(w.length>4&&w.endsWith("s")&&VOCAB.has(w.slice(0,-1)));
+  return !whole && [...set].some(x=>x.startsWith(w));
+}
 function score(p,t){
   if(!t.length) return 1;
-  const hay=[...p.skills,p.title,...p.ind].map(s=>s.toLowerCase());
-  let n=0; t.forEach(w=>{ if(hay.some(h=>h.includes(w))) n++; });
+  let n=0; t.forEach(w=>{ if(wordHit(p._tok,w)) n++; });
   return n/t.length;
 }
 function render(){
   const t=terms();
   const maxHr = state.rate;
-  let list=P.map(p=>({p,s:score(p,t)})).filter(({p,s})=>
-    s>0 && p.exp>=state.exp && p.rate<=maxHr &&
+  const ttl=p=>{if(!t.length)return 0;const T=new Set(tok(p.title));return t.every(w=>wordHit(T,w))?1:0;};
+  let list=P.map(p=>({p,s:score(p,t),h:ttl(p)})).filter(({p,s})=>
+    s>=1 && // every search word must match (e.g. "react node" = React AND Node.js)
+    p.exp>=state.exp && p.rate<=maxHr &&
     (!state.ind||p.ind.includes(state.ind)) && (!state.geo||p.geo.includes(state.geo)) &&
     (!state.avail||p.avail===state.avail) && (!state.cat||p.cat===state.cat));
   renderRoles();
   const so=state.sort;
-  list.sort((a,b)=> so==="rateAsc"?a.p.rate-b.p.rate : so==="rateDesc"?b.p.rate-a.p.rate : so==="exp"?b.p.exp-a.p.exp : (b.s-a.s)||(CATS.indexOf(a.p.cat)-CATS.indexOf(b.p.cat))||(b.p.exp-a.p.exp));
+  list.sort((a,b)=> so==="rateAsc"?a.p.rate-b.p.rate : so==="rateDesc"?b.p.rate-a.p.rate : so==="exp"?b.p.exp-a.p.exp : (b.s-a.s)||(b.h-a.h)||(CATS.indexOf(a.p.cat)-CATS.indexOf(b.p.cat))||(b.p.exp-a.p.exp));
   $("#count").textContent = `${list.length} ${state.cat?state.cat+(list.length===1?"":"s"):"engineer"+(list.length===1?"":"s")}${state.q?` for “${state.q}”`:""}`;
   const g=$("#grid");
   if(!list.length){g.innerHTML=`<div class="empty"><h3 style="font-size:18px;color:var(--ink)">No engineers match these filters</h3><p>Raise the rate limit or clear a filter. Or send us your requirement and we'll shortlist within 24 hours.</p><button class="btn btn-primary" onclick="resetAll()">Clear filters</button></div>`;return;}
@@ -119,10 +132,10 @@ function syncRate(){
 $("#searchForm").addEventListener("submit",e=>{e.preventDefault();state.q=$("#q").value.trim();syncChips();render();});
 $("#q").addEventListener("input",e=>{state.q=e.target.value.trim();syncChips();render();});
 $("#quick").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
-  const s=b.dataset.s; const cur=terms(); const has=cur.includes(s.toLowerCase());
+  const s=b.dataset.s; const cur=words(); const has=cur.includes(s.toLowerCase());
   state.q = has? state.q.split(/\s+/).filter(w=>w.toLowerCase()!==s.toLowerCase()).join(" ") : (state.q+" "+s).trim();
   $("#q").value=state.q; syncChips(); render();});
-function syncChips(){const t=terms();document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",t.includes(c.dataset.s.toLowerCase())))}
+function syncChips(){const t=words();document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",t.includes(c.dataset.s.toLowerCase())))}
 $("#exp").addEventListener("input",e=>{state.exp=+e.target.value;$("#expVal").textContent=`${state.exp}+ yrs`;render();});
 $("#rate").addEventListener("input",e=>{state.rate=+e.target.value;syncRate();render();});
 $("#rateMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.mode=b.dataset.m;
