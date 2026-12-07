@@ -76,6 +76,17 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   `nginx/security-headers.conf`, or the browser blocks it. No inline `<script>` or `on*=` handlers: the CSP has
   `script-src 'self'` (inline `style=""` attributes are allowed).
 
+## Keeping this file current
+
+Every change pushed to this repo must update this CLAUDE.md in the same commit whenever it changes anything described
+here: layout, how pages work, things that must stay in sync, deploy setup, known issues or open decisions. Add new
+pages, scripts, config values and workflows to the relevant section; remove anything that no longer holds. Record each
+change in the change log below: date, what changed, why.
+
+## Change log
+
+- 2026-12-07: Added the rule above: CLAUDE.md is updated with every change (requested by Abhishek Jangid, Sales Director).
+
 ## Known issue
 
 `robots.txt` disallows `/assets/profiles-detail.json` only under `User-agent: *`; the named crawler groups
