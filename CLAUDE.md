@@ -45,6 +45,9 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   BreadcrumbList JSON-LD and links to the matching `/hire/` role pages. A "Case studies" section with up to 3 cases is on
   17 role pages, the USA page and the home page; the footer "Company" column links the hub on every page. Never add a
   client's name, logo or quote without written permission.
+  The header menu on every page also links it: Talent · Hire by skill · Case studies · Rate card · Blog
+  (`aria-current="page"` on case-study pages). Below 1100px the header drops the "by FiftyFive Tech" tagline and tightens spacing, and below 820px the
+  menu links hide (footer and home page still link everything), so the header never wraps between 600px and desktop.
 - `55talent.com/_headers`: Cloudflare/Netlify header rules. **Not used in production**: the Dockerfile deletes it, and
   its rules are reproduced in `nginx/`. Keep the two in step if either changes.
 - `nginx/nginx.conf`: main config for running as uid 101 (pid and temp files in `/tmp`, small body and header limits).
@@ -156,6 +159,7 @@ change in the change log below: date, what changed, why.
   CSP allows calendar.google.com frames for a future embed (requested by Abhishek Jangid).
 - 2026-12-07: Added `/case-studies/` hub and 13 anonymized case studies, linked from role pages, the USA page, the home page,
   the footer, `/hire/`, sitemap and `llms.txt` (requested by Abhishek Jangid).
+- 2026-12-07: "Case studies" added to the header menu on every page (requested by Abhishek Jangid).
 
 ## Known issue
 
