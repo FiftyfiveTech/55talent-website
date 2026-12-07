@@ -12,7 +12,7 @@ const P=(DATA.profiles||[]).filter(p=>!p.hidden).map(p=>Object.assign({},p,{last
   tech:p.tech||[],ai:p.ai||[],prac:p.prac||[],tags:p.tags||[],skills:uniqL([...(p.tags||[]),...(p.tech||[]),...(p.ai||[])]),rate:(+p.rateOverride>0?+p.rateOverride:rateFor(+p.exp||0))}));
 const CATS=[...new Set(["AI Engineer","Data Scientist","Data Engineer","Full-stack Developer","Back-end Developer","Front-end Developer","Mobile App Developer","DevOps Engineer","QA Automation Engineer",...P.map(p=>p.cat)])].filter(c=>P.some(p=>p.cat===c));
 const AVL=p=>p.avail==="now"?"Available now":p.avail==="soon"?"In 2 weeks":"Ask for availability";
-const AVC=["#111c2c","#0f8a5f","#b4610e","#7a3fb8","#0e7490","#be3455","#4d5bd6","#2f6f6a"];
+const AVC=["#111c2c","#2563eb","#b4610e","#7a3fb8","#0e7490","#be3455","#4d5bd6","#0369a1"];
 function portrait(p){
   if(p.photo&&/^https:\/\//.test(p.photo)) return `<img src="${esc(p.photo)}" alt="Photo of ${esc(p.first)}">`;
   const ini=(((p.first||"?")[0])+(p.last&&p.last!=="-"?p.last[0]:"")).toUpperCase();
@@ -48,6 +48,8 @@ document.addEventListener("click",e=>{const b=e.target.closest(".cur button");if
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const uniq=k=>[...new Set(P.flatMap(p=>p[k]||[]))].sort();
+// The page ships pre-rendered options and chips for search engines; clear them before filling so they are not doubled
+$("#ind").options.length=1; $("#geo").options.length=1; $("#quick").querySelectorAll(".chip").forEach(c=>c.remove());
 uniq("ind").forEach(v=>$("#ind").insertAdjacentHTML("beforeend",`<option>${esc(v)}</option>`));
 uniq("geo").forEach(v=>$("#geo").insertAdjacentHTML("beforeend",`<option>${esc(v)}</option>`));
 POP.forEach(s=>$("#quick").insertAdjacentHTML("beforeend",`<button type="button" class="chip" data-s="${s}" aria-pressed="false">${s}</button>`));

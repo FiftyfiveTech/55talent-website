@@ -61,6 +61,12 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 - **Leads**: `finder.js` POSTs form data to `SITE_CONFIG.leadEndpoint` in `assets/config.js` (FormSubmit, which
   emails the sales inbox). `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links. Do not submit the
   forms while testing: they send real email.
+- **Colours** are CSS variables at the top of `assets/site.css` (`--accent`, `--mint`, `--cta-2`, with dark-mode copies
+  below). The theme is blue: accent `#1d4ed8`, highlight `#3b82f6` on logo navy `#111c2c`. Avatar colours are listed in
+  `AVC` in `finder.js` and are also baked into the pre-rendered SVG avatars on content pages. `assets/og-image.png`
+  (the social share picture) uses the same colours. The logo PNGs keep their original mint mark.
+- The home page's industry and region dropdowns and "Popular" chips are pre-rendered and then rebuilt by `finder.js`,
+  which clears them first (otherwise they show twice).
 - The "unlock profile" gate (`localStorage["ft-unlock"]`) is client-side only. All profile data is public in the
   JSON and JS files; it is not an access control.
 
@@ -91,6 +97,8 @@ change in the change log below: date, what changed, why.
 - 2026-12-07: Added the rule above: CLAUDE.md is updated with every change (requested by Abhishek Jangid, Sales Director).
 - 2026-12-07: Added `GUARDRAILS.md` (agents work only in this repo; approval and never-do rules; pre-push checks) and
   linked it at the top of this file (requested by Abhishek Jangid).
+- 2026-12-07: Changed the site colour theme from green to blue (CSS variables, avatar colours, share image), and fixed
+  the home page showing the Popular chips and the industry and region options twice (requested by Abhishek Jangid).
 
 ## Known issue
 
