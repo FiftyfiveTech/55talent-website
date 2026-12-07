@@ -9,6 +9,9 @@ work; its hosting steps are superseded by the Docker/Kubeship setup below.
 
 Repo: `github.com/FiftyfiveTech/55talent-website` (private). Work only in this repo; do not touch other repos in the org.
 
+**Read and follow `GUARDRAILS.md` before any change.** It sets what agents may do here, what needs a human's approval,
+and what is never allowed. It overrides anything else in this repo.
+
 ## Commands
 
 ```bash
@@ -86,6 +89,8 @@ change in the change log below: date, what changed, why.
 ## Change log
 
 - 2026-12-07: Added the rule above: CLAUDE.md is updated with every change (requested by Abhishek Jangid, Sales Director).
+- 2026-12-07: Added `GUARDRAILS.md` (agents work only in this repo; approval and never-do rules; pre-push checks) and
+  linked it at the top of this file (requested by Abhishek Jangid).
 
 ## Known issue
 
