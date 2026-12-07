@@ -386,3 +386,9 @@ a.navtab{text-decoration:none;display:inline-block}
 .srcs{margin:0;padding-left:22px;display:grid;gap:6px;font-size:14px;line-height:1.5}
 .srcs a{color:var(--accent);font-weight:500;word-break:break-word}
 .sources .note{font-size:13px}
+
+.bookcal{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+@media (max-width:600px){.bookcal{height:720px}}
+.bookcard{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.bookcard>div{display:grid;gap:4px;max-width:52ch}
+.bookcard .btn{text-decoration:none;color:var(--cta-ink)}

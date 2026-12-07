@@ -237,6 +237,27 @@ function openProfileNow(){
      <button class="btn btn-primary" id="sendReq" type="button" style="justify-self:start">Book call</button>
    </div>`;
   $("#profOverlay").hidden=false;
+  // Real booking: when SITE_CONFIG.bookingUrl is set (a Google Calendar appointment-schedule page), show that calendar
+  // instead of the fixed time slots. The visitor books a real free slot and gets an invite; Google notifies us.
+  const CAL=(window.SITE_CONFIG||{}).bookingUrl||"";
+  if(/^https:\/\//.test(CAL)){
+    const sm=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+    const embed=/[?&]gv=true/.test(CAL); // Google's "Website embed" link can show inside the page; a share link opens in a window
+    $("#bookSec").innerHTML=embed?`<h4>Book a call with ${esc(p.first)}</h4>
+      <span class="note">Pick any free time below. You'll get a calendar invite with a Google Meet link straight away. Times are shown in your time zone.</span>
+      <iframe class="bookcal" src="${esc(CAL)}" title="Book a 30-minute call with 55talent" loading="lazy"></iframe>
+      <a class="note" href="${esc(CAL)}" target="_blank" rel="noopener">Calendar not loading? Open it in a new tab</a>`
+     :`<h4>Book a call with ${esc(p.first)}</h4>
+      <div class="bookcard"><div><b>30-minute intro call · Google Meet</b>
+        <span class="note">See our live calendar, pick any free time in your time zone, and you'll get a calendar invite with the meeting link straight away. Mention ${esc(p.first)} (${esc(p.id)}) when you book.</span></div>
+        <a class="btn btn-primary" id="calOpen" href="${esc(CAL)}" target="_blank" rel="noopener">Choose a time</a></div>`;
+    const openCal=e=>{ if(embed){ $("#bookSec").scrollIntoView({behavior:sm,block:"start"}); return; }
+      if(e) e.preventDefault(); sendLead("Booking calendar opened",{engineer:p.title+" "+p.id});
+      const w=window.open(CAL,"55talent-booking","width=1000,height=820"); if(!w) location.href=CAL; };
+    $("#bookTop").addEventListener("click",()=>embed?openCal():$("#bookSec").scrollIntoView({behavior:sm,block:"center"}));
+    if(!embed) $("#calOpen").addEventListener("click",openCal);
+    return;
+  }
   $("#slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(!b)return;pick=sl[+b.dataset.i];
     document.querySelectorAll(".slot").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#slotErr").textContent="";});
   const book=()=>{

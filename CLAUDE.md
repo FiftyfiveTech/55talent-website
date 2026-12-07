@@ -65,10 +65,17 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 - **Profile details** are fetched lazily from `assets/profiles-detail.json`, keyed by profile id (`FT-xxxx`).
 - **Leads**: `finder.js` (`sendLead`) POSTs to `SITE_CONFIG.leadEndpoint` in `assets/config.js` (FormSubmit, which
   emails the sales inbox) as `FormData` (multipart), a simple cross-site request with no CORS preflight, so every
-  browser delivers it. If FormSubmit does not accept a lead, a warning is logged to the browser console. Two lead types
-  are sent: "Profile request" (lead form) and "Call booked" (slot booking). A returning visitor who already unlocked an
+  browser delivers it. If FormSubmit does not accept a lead, a warning is logged to the browser console. Lead types:
+  "Profile request" (lead form), "Booking calendar opened" (Google Calendar booking) and "Call booked" (old fixed slots). A returning visitor who already unlocked an
   engineer skips the form, so no new "Profile request" is sent for that engineer. The self-contained previews made for
-  review have lead sending switched off. `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links. Do not submit the
+  review have lead sending switched off.
+- **Booking calls**: `SITE_CONFIG.bookingUrl` in `config.js` is Abhishek's Google Calendar appointment-schedule page
+  (`https://calendar.app.google/hGLhqBuU7Skd7bAY7`). When set, the profile's "Book a call" section shows a "Choose a
+  time" card instead of the fixed slots; it opens the booking page in a pop-up window (a new tab if pop-ups are blocked)
+  and sends a "Booking calendar opened" lead with the engineer, since Google's booking doesn't know which engineer it
+  was for. Google sends the invite with a Meet link to both sides. A "Website embed" URL (with `?gv=true`) is shown
+  inside the profile in an iframe instead; the CSP allows `frame-src https://calendar.google.com` for that.
+  Empty `bookingUrl` = the old fixed slots (next weekdays at 10:00 AM and 1:00 PM ET, not linked to any calendar). `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links. Do not submit the
   forms while testing: they send real email.
 - **Colours** are CSS variables at the top of `assets/site.css` (`--accent`, `--mint`, `--cta-2`, with dark-mode copies
   below). The theme is blue: accent `#1d4ed8`, highlight `#3b82f6` on logo navy `#111c2c`. Avatar colours are listed in
@@ -139,6 +146,8 @@ change in the change log below: date, what changed, why.
   (requested by Abhishek Jangid).
 - 2026-12-07: Leads sent as FormData instead of JSON (no CORS preflight), with console warnings if a lead isn't accepted
   (requested by Abhishek Jangid after a test lead didn't arrive).
+- 2026-12-07: "Book a call" now opens Abhishek's Google Calendar booking page instead of fixed, unlinked time slots;
+  CSP allows calendar.google.com frames for a future embed (requested by Abhishek Jangid).
 
 ## Known issue
 
