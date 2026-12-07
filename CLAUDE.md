@@ -63,8 +63,12 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   engineer list) and `assets/finder.js` (filters, profile modal, lead and booking forms). The 53 engineer cards are
   also pre-rendered in the HTML for search engines, so the profile data exists in two places.
 - **Profile details** are fetched lazily from `assets/profiles-detail.json`, keyed by profile id (`FT-xxxx`).
-- **Leads**: `finder.js` POSTs form data to `SITE_CONFIG.leadEndpoint` in `assets/config.js` (FormSubmit, which
-  emails the sales inbox). `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links. Do not submit the
+- **Leads**: `finder.js` (`sendLead`) POSTs to `SITE_CONFIG.leadEndpoint` in `assets/config.js` (FormSubmit, which
+  emails the sales inbox) as `FormData` (multipart), a simple cross-site request with no CORS preflight, so every
+  browser delivers it. If FormSubmit does not accept a lead, a warning is logged to the browser console. Two lead types
+  are sent: "Profile request" (lead form) and "Call booked" (slot booking). A returning visitor who already unlocked an
+  engineer skips the form, so no new "Profile request" is sent for that engineer. The self-contained previews made for
+  review have lead sending switched off. `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links. Do not submit the
   forms while testing: they send real email.
 - **Colours** are CSS variables at the top of `assets/site.css` (`--accent`, `--mint`, `--cta-2`, with dark-mode copies
   below). The theme is blue: accent `#1d4ed8`, highlight `#3b82f6` on logo navy `#111c2c`. Avatar colours are listed in
@@ -133,6 +137,8 @@ change in the change log below: date, what changed, why.
 - 2026-12-07: Search ranks engineers whose job title matches first. Header currency switch changed from three buttons to
   a dropdown, USD selected by default everywhere; removed time-zone and per-page (UAE/Europe) currency defaults
   (requested by Abhishek Jangid).
+- 2026-12-07: Leads sent as FormData instead of JSON (no CORS preflight), with console warnings if a lead isn't accepted
+  (requested by Abhishek Jangid after a test lead didn't arrive).
 
 ## Known issue
 

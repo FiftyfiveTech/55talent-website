@@ -1,6 +1,11 @@
 function sendLead(kind,extra){try{const c=window.SITE_CONFIG||{};if(!c.leadEndpoint||!lead)return;
+  // Sent as a plain form post (FormData): a "simple" cross-site request with no CORS preflight, which every browser
+  // delivers, including with keepalive. JSON with a Content-Type header needed a preflight and could be dropped.
   const body=Object.assign({_subject:"55talent: "+kind+" - "+lead.name,_template:"table",type:kind,name:lead.name,email:lead.email,phone:lead.phone,company:lead.company||"",notes:lead.notes||"",page:location.href},extra||{});
-  fetch(c.leadEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),keepalive:true}).catch(()=>{});}catch(e){}}
+  const fd=new FormData(); Object.keys(body).forEach(k=>fd.append(k,body[k]));
+  fetch(c.leadEndpoint,{method:"POST",headers:{Accept:"application/json"},body:fd,keepalive:true})
+    .then(r=>r.json()).then(j=>{if(String(j.success)!=="true")console.warn("55talent lead not accepted:",j.message||j);})
+    .catch(e=>console.warn("55talent lead not sent:",e));}catch(e){console.warn("55talent lead error:",e);}}
 
 const HRS = 160;
 // Profile data. Edited from the Admin tab (editors only) and republished with the page.
