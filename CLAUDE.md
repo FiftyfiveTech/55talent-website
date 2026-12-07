@@ -99,6 +99,8 @@ change in the change log below: date, what changed, why.
   linked it at the top of this file (requested by Abhishek Jangid).
 - 2026-12-07: Changed the site colour theme from green to blue (CSS variables, avatar colours, share image), and fixed
   the home page showing the Popular chips and the industry and region options twice (requested by Abhishek Jangid).
+- 2026-12-07: `GUARDRAILS.md` section 5: every push now needs the changes shown to the human first (screenshots and a
+  file list) and their explicit approval (requested by Abhishek Jangid).
 
 ## Known issue
 

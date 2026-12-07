@@ -44,6 +44,10 @@ FiftyFive Technologies admin can change them, by editing this file directly.
 
 ## 5. Before every push
 
+0. **Show the changes and get approval first.** Before any push, show the human what will change. Use before-and-after
+   screenshots for anything visible on the site, and a short list of the files and text changed. Then ask for explicit
+   approval, and push only after the human says yes in the conversation. This applies to every push, including
+   documentation-only changes. If the human asks for further edits, show the changes again before pushing.
 1. Build or serve the site and check:
    - every URL in `sitemap.xml` and every internal link and asset returns 200;
    - every JSON-LD block parses;
