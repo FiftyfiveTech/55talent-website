@@ -68,4 +68,18 @@ A: Yes. Through 55talent, FiftyFive Technologies employs the engineer in India a
 - [How US companies hire developers from India](https://55talent.com/blog/hire-developers-from-india-us-guide/)
 - [India vs Latin America for US companies](https://55talent.com/blog/india-vs-latin-america-developers/)
 - [Staff augmentation vs EOR vs freelancers](https://55talent.com/blog/staff-augmentation-vs-eor-vs-freelancers/)
+- [Case studies](https://55talent.com/case-studies/): 13 projects delivered by FiftyFive engineers (client names withheld)
+- [Cold-Chain IoT Monitoring with ML: 70% Fewer False Alerts](https://55talent.com/case-studies/cold-chain-iot-monitoring-machine-learning/): Logistics & transportation; 70% fewer false-positive alerts
+- [AI Compliance Platform with Legal RAG: 13x Faster Checks](https://55talent.com/case-studies/ai-compliance-platform-legal-rag-gpu/): LegalTech; 13x faster policy validation (≈40 min → ≈3 min)
+- [Government Data Platform on Azure & Databricks](https://55talent.com/case-studies/government-data-platform-azure-databricks/): Public sector · international development; 21 → 2 days OECD reporting cycle
+- [AI Document Processing for Accounting: 95% Accuracy](https://55talent.com/case-studies/ai-document-processing-accounting-automation/): FinTech · accounting; 95% accuracy extracting data from financial documents
+- [IoT HVAC Mobile & Web Apps for 100,000+ Devices](https://55talent.com/case-studies/iot-hvac-mobile-apps-100k-devices/): Energy · HVAC IoT; 100,000+ connected devices at under 2 seconds latency
+- [Wealth Management Platform Modernization](https://55talent.com/case-studies/wealth-management-platform-modernization/): FinTech · wealth management; 99.9% platform uptime
+- [Medical Device Compliance Platform: React Migration](https://55talent.com/case-studies/medical-device-compliance-platform-react-migration/): HealthTech · medical devices; 40% faster development turnaround
+- [Restaurant POS Platform with AI Forecasting](https://55talent.com/case-studies/restaurant-pos-platform-ai-demand-forecasting/): FoodTech · restaurants; 15% less food waste from better demand prediction
+- [Video Analytics Data Engineering & Power BI](https://55talent.com/case-studies/video-analytics-data-engineering-power-bi/): Digital media · entertainment; +15.87% US watch time (87.3M minutes)
+- [On-Device AI Mobile App: 95% Accuracy, Offline-First](https://55talent.com/case-studies/on-device-ai-audio-detection-mobile-app/): Sports technology; >95% detection accuracy, under 0.5% false positives
+- [Split-Payments Platform on AWS: Orchestration API](https://55talent.com/case-studies/split-payments-platform-aws-orchestration-api/): FinTech · payments; 40% less integration effort for merchants
+- [E-commerce Platform Modernization & ML Routing](https://55talent.com/case-studies/ecommerce-platform-microservices-ml-route-optimization/): E-commerce · on-demand print; 50% faster system performance
+- [EV Charging Platform: DevOps & Azure-to-AWS Migration](https://55talent.com/case-studies/ev-charging-devops-azure-to-aws-migration/): EV charging · eMobility; Fewer deployment failures with standardised CI/CD
 - [Blog](https://55talent.com/blog/)

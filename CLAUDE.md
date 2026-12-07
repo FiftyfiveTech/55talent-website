@@ -39,6 +39,12 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   Linked from the footer "Company" column on every page, from `/hire/` and from the USA page.
 - US-focused guides in `55talent.com/blog/`: `hire-developers-from-india-us-guide/`, `india-vs-latin-america-developers/`,
   `staff-augmentation-vs-eor-vs-freelancers/`. `/hire-remote-developers-usa/` is the main US landing page.
+- `55talent.com/case-studies/`: hub plus 13 case-study pages (AI/LLM, data engineering, IoT, mobile, FinTech, DevOps),
+  rewritten from FiftyFive's case-study document with **client names, product names and identifying details removed**;
+  only industry, region, team, solution, stack and FiftyFive-reported results are kept. Each page has Article and
+  BreadcrumbList JSON-LD and links to the matching `/hire/` role pages. A "Case studies" section with up to 3 cases is on
+  17 role pages, the USA page and the home page; the footer "Company" column links the hub on every page. Never add a
+  client's name, logo or quote without written permission.
 - `55talent.com/_headers`: Cloudflare/Netlify header rules. **Not used in production**: the Dockerfile deletes it, and
   its rules are reproduced in `nginx/`. Keep the two in step if either changes.
 - `nginx/nginx.conf`: main config for running as uid 101 (pid and temp files in `/tmp`, small body and header limits).
@@ -148,6 +154,8 @@ change in the change log below: date, what changed, why.
   (requested by Abhishek Jangid after a test lead didn't arrive).
 - 2026-12-07: "Book a call" now opens Abhishek's Google Calendar booking page instead of fixed, unlinked time slots;
   CSP allows calendar.google.com frames for a future embed (requested by Abhishek Jangid).
+- 2026-12-07: Added `/case-studies/` hub and 13 anonymized case studies, linked from role pages, the USA page, the home page,
+  the footer, `/hire/`, sitemap and `llms.txt` (requested by Abhishek Jangid).
 
 ## Known issue
 
