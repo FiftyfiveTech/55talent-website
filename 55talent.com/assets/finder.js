@@ -35,7 +35,13 @@ const usd=n=>"$"+n.toLocaleString("en-US");
 /* --- currency: USD / GBP / EUR / AED --- */
 const FX={USD:{r:1,sym:"$"},EUR:{r:0.8956,sym:"€"},GBP:{r:0.7696,sym:"£"},AED:{r:3.6725*0.8,sym:"AED "}};
 let CUR=""; try{CUR=localStorage.getItem("ft-cur")||"";}catch(e){}
-if(!FX[CUR]) CUR="USD"; // USD unless the visitor picked another currency before
+// No saved choice: default by the visitor's time zone (UK -> GBP, UAE -> AED, everyone else -> USD).
+// Keep in step with tzCur() in common.js.
+function tzCur(){let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+  if(/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$|^GB$/.test(z)) return "GBP";
+  if(z==="Asia/Dubai") return "AED";
+  return "USD";}
+if(!FX[CUR]) CUR=tzCur(); // a currency the visitor picked before always wins
 const hrL=n=>Math.round(n*FX[CUR].r);
 const fmt=v=>FX[CUR].sym+v.toLocaleString("en-US");
 const hr=n=>fmt(hrL(n));
