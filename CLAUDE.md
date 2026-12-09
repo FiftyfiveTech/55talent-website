@@ -65,7 +65,7 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 
 - **Content pages** (role, region, rate card, FAQ, blog) load `assets/config.js` and `assets/common.js`. Prices are
   written in USD in the HTML on elements with `data-hr` (hourly rate), optionally `data-mul` / `data-disc`, and
-  `common.js` repaints them in USD, EUR or AED. The currency is chosen in the header dropdown (`<select class="cur">`,
+  `common.js` repaints them in USD, GBP, EUR or AED. The currency is chosen in the header dropdown (`<select class="cur">`,
   on every page) and saved in `localStorage["ft-cur"]`; with no saved choice it is **USD** on every page (no time-zone or
   per-page defaults any more).
 - **Home page** (`index.html`) is the talent finder: it also loads `assets/profiles.js` (`window.FT_DATA`, the
@@ -104,7 +104,9 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 
 ## Things that must stay in sync
 
-- **Currency rates** are hard-coded twice: `FX` in `common.js` and in `finder.js`.
+- **Currency rates** are hard-coded twice: `FX` in `common.js` and in `finder.js`. GBP (0.7696, 7 Dec 2026) and EUR (0.8956, 2 Nov 2026)
+  are indicative rates; their dates are also written in the `.fxnote` text on the home page, rate card and landing pages,
+  so update those notes when a rate changes. AED is the 3.6725 peg less 20%.
 - **Hourly rates**: `TIERS` in `finder.js` (experience-based: $19/$25/$30/$35) and the `data-hr` values on the
   rate card and role pages (skill-based) disagree, e.g. 3–5 years is $19 on the cards and $21 on the rate card.
   This is a known open business decision; don't "fix" it without being told which is right.
@@ -160,6 +162,8 @@ change in the change log below: date, what changed, why.
 - 2026-12-07: Added `/case-studies/` hub and 13 anonymized case studies, linked from role pages, the USA page, the home page,
   the footer, `/hire/`, sitemap and `llms.txt` (requested by Abhishek Jangid).
 - 2026-12-07: "Case studies" added to the header menu on every page (requested by Abhishek Jangid).
+- 2026-12-09: Added GBP (£) to the currency dropdown on every page, at 1 USD = 0.7696 GBP (Bank of England, 7 Dec 2026),
+  with the price notes, FAQ, UK page and rate-card text updated (requested by Abhishek Jangid).
 
 ## Known issue
 

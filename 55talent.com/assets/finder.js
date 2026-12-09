@@ -32,8 +32,8 @@ let unlocked = new Set(), lead = null, active = null, intent = "interview";
 try{ const s=JSON.parse(localStorage.getItem("ft-unlock")||"null"); if(s){unlocked=new Set(s.ids);lead=s.lead;} }catch(e){}
 const save=()=>{try{localStorage.setItem("ft-unlock",JSON.stringify({ids:[...unlocked],lead}))}catch(e){}};
 const usd=n=>"$"+n.toLocaleString("en-US");
-/* --- currency: USD / EUR / AED --- */
-const FX={USD:{r:1,sym:"$"},EUR:{r:0.8956,sym:"€"},AED:{r:3.6725*0.8,sym:"AED "}};
+/* --- currency: USD / GBP / EUR / AED --- */
+const FX={USD:{r:1,sym:"$"},EUR:{r:0.8956,sym:"€"},GBP:{r:0.7696,sym:"£"},AED:{r:3.6725*0.8,sym:"AED "}};
 let CUR=""; try{CUR=localStorage.getItem("ft-cur")||"";}catch(e){}
 if(!FX[CUR]) CUR="USD"; // USD unless the visitor picked another currency before
 const hrL=n=>Math.round(n*FX[CUR].r);
