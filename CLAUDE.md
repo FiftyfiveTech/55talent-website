@@ -46,7 +46,7 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   17 role pages, the USA page and the home page; the footer "Company" column links the hub on every page. Never add a
   client's name, logo or quote without written permission.
   The header menu on every page also links it: Talent · Hire by skill · Case studies · Rate card · Blog
-  (`aria-current="page"` on case-study pages). Below 1100px the header drops the "by FiftyFive Tech" tagline and tightens spacing, and below 820px the
+  (`aria-current="page"` on case-study pages). The header shows the logo only (no "by FiftyFive Tech" tagline). Below 1100px it tightens spacing, and below 820px the
   menu links hide (footer and home page still link everything), so the header never wraps between 600px and desktop.
 - `55talent.com/_headers`: Cloudflare/Netlify header rules. **Not used in production**: the Dockerfile deletes it, and
   its rules are reproduced in `nginx/`. Keep the two in step if either changes.
@@ -168,6 +168,8 @@ change in the change log below: date, what changed, why.
   with the price notes, FAQ, UK page and rate-card text updated (requested by Abhishek Jangid).
 - 2026-12-09: Default currency now follows the visitor's time zone: UK → GBP, UAE → AED, rest of the world → USD; a
   saved choice still wins. UK, UAE and Europe page copy updated (requested by Abhishek Jangid).
+- 2026-12-10: Removed the "by FiftyFive Tech" tagline next to the logo in the header on every page (requested by
+  Abhishek Jangid). The footer never had it; the "© FiftyFive Technologies" line and hero eyebrows are unchanged.
 
 ## Known issue
 
