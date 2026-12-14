@@ -40,7 +40,8 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 - `55talent.com/compare/`: comparison hub plus `toptal-alternatives/`, `55talent-vs-toptal/`, `55talent-vs-upwork/`.
   Linked from the footer "Company" column on every page, from `/hire/` and from the USA page.
 - US-focused guides in `55talent.com/blog/`: `hire-developers-from-india-us-guide/`, `india-vs-latin-america-developers/`,
-  `staff-augmentation-vs-eor-vs-freelancers/`. `/hire-remote-developers-usa/` is the main US landing page.
+  `staff-augmentation-vs-eor-vs-freelancers/`, `staff-augmentation-for-startups/` (cost vs a US hire, runway, how to
+  start; linked from `/blog/` and the USA page). `/hire-remote-developers-usa/` is the main US landing page.
 - `55talent.com/case-studies/`: hub plus 13 case-study pages (AI/LLM, data engineering, IoT, mobile, FinTech, DevOps),
   rewritten from FiftyFive's case-study document with **client names, product names and identifying details removed**;
   only industry, region, team, solution, stack and FiftyFive-reported results are kept. Each page has Article and
@@ -130,8 +131,8 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 - **New page**: add it to `sitemap.xml`, give it a title, meta description, a canonical URL on `https://55talent.com`
   matching its own path, Open Graph tags and JSON-LD like its siblings, and link it from the relevant hub page.
 - **Competitor and market facts** (Toptal, Upwork, Turing, Index.dev, CloudDevs, Lemon.io, Deel prices and trial terms;
-  the BLS US developer salary) appear on the `/compare/` pages, the three US guides and the USA page's "Four ways"
-  table. Each page lists its sources and the date checked (2026-12-07). Re-check them at least every 3 months and
+  the BLS US developer salary; the BLS benefits share of employer costs on the startups guide) appear on the `/compare/`
+  pages, the four US guides and the USA page's "Four ways" table. Each page lists its sources and the date checked (2026-12-07). Re-check them at least every 3 months and
   update the dates; never state a competitor fact without a source.
 - **New third-party origin** (script, font, image host, form endpoint): add it to the CSP in
   `nginx/security-headers.conf`, or the browser blocks it. No inline `<script>` or `on*=` handlers: the CSP has
@@ -186,6 +187,9 @@ change in the change log below: date, what changed, why.
   (requested by Abhishek Jangid).
 - 2026-12-14: WhatsApp links and `SITE_CONFIG.whatsapp` changed to the India number +91 98180 64240; the UK phone in
   footers, the about page and the contact pages replaced by that India number; UAE phone kept (requested by Abhishek Jangid).
+- 2026-12-14: Weekly US SEO: added `/blog/staff-augmentation-for-startups/` (target query "staff augmentation for startups":
+  cost vs a median US hire using BLS salary and benefits data, runway, start steps, FAQ), linked from `/blog/`, the USA
+  page, sitemap and `llms.txt` (weekly SEO task for Abhishek Jangid).
 
 ## Known issue
 
