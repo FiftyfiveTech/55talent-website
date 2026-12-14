@@ -128,6 +128,9 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   Availability: every engineer is set to `"avail":"now"` ("Available now") in `profiles.js` and the pre-rendered
   cards, at Abhishek's request (2026-12-07), because the sheet's Availability column is mostly empty. A regeneration
   from the sheet would turn them back to "Ask for availability" unless the sheet is filled in or this rule is kept.
+- **US cost sections** on the .NET, Flutter, React Native and Android role pages (`#us-cost`) quote the BLS software
+  developer median ($135,980, May 2025, the same figure as the USA page and US guides) in fixed USD, not repainted by
+  currency; update all of them together when the BLS figure is refreshed. Those four pages also carry FAQPage JSON-LD.
 - **New page**: add it to `sitemap.xml`, give it a title, meta description, a canonical URL on `https://55talent.com`
   matching its own path, Open Graph tags and JSON-LD like its siblings, and link it from the relevant hub page.
 - **Competitor and market facts** (Toptal, Upwork, Turing, Index.dev, CloudDevs, Lemon.io, Deel prices and trial terms;
@@ -190,6 +193,9 @@ change in the change log below: date, what changed, why.
 - 2026-12-14: Weekly US SEO: added `/blog/staff-augmentation-for-startups/` (target query "staff augmentation for startups":
   cost vs a median US hire using BLS salary and benefits data, runway, start steps, FAQ), linked from `/blog/`, the USA
   page, sitemap and `llms.txt` (weekly SEO task for Abhishek Jangid).
+- 2026-12-14: Deepened the .NET, Flutter, React Native and Android role pages (closest to Google page 1 in Search
+  Console): US cost vs BLS section, "for US teams" section, 4 US FAQs each, FAQPage JSON-LD, duplicate FAQ removed
+  (requested by Abhishek Jangid).
 
 ## Known issue
 
