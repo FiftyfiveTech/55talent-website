@@ -132,7 +132,7 @@ function render(){
       <div class="c-actions">
         <span class="trial-note">80-hr free trial · 1st month ${mon(p.rate,0.8)} (20% off)</span>
         <button class="btn btn-primary" data-act="interview" data-id="${esc(p.id)}">View project</button>
-        <a class="btn btn-chat" href="https://wa.me/971585391665?text=${encodeURIComponent(`Hi FiftyFive Tech, I'd like to know more about ${p.title} ${p.id}.`)}" target="_blank" rel="noopener">Chat with us</a>
+        <a class="btn btn-chat" href="https://wa.me/919818064240?text=${encodeURIComponent(`Hi FiftyFive Tech, I'd like to know more about ${p.title} ${p.id}.`)}" target="_blank" rel="noopener">Chat with us</a>
       </div>
     </article>`}).join("");
 }
@@ -274,7 +274,7 @@ function openProfileNow(){
       <h3 style="font-size:20px">Call booked</h3>
       <p style="margin:0;max-width:46ch">Call with ${esc(p.first)} on <b>${pick.day} at ${pick.t} ET</b>. We'll confirm with ${esc(lead.name.split(" ")[0])} at <b>${esc(lead.email)}</b> and ${esc(lead.phone)}.</p>
       <span class="ref">${ref}</span>
-      <a class="btn btn-primary" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/971585391665?text=${encodeURIComponent(`Call request ${ref}: ${lead.name}${lead.company?" ("+lead.company+")":""}, ${lead.email}, ${lead.phone}. Engineer ${p.title} ${p.id}, ${pick.day} ${pick.t} ET. Notes: ${lead.notes||"-"}`)}">Send to our team on WhatsApp</a>
+      <a class="btn btn-primary" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/919818064240?text=${encodeURIComponent(`Call request ${ref}: ${lead.name}${lead.company?" ("+lead.company+")":""}, ${lead.email}, ${lead.phone}. Engineer ${p.title} ${p.id}, ${pick.day} ${pick.t} ET. Notes: ${lead.notes||"-"}`)}">Send to our team on WhatsApp</a>
       <span class="note">Sends your request instantly so we can confirm the slot.</span></div>`;
     const t=$("#bookTop"); t.textContent="Call booked ✓"; t.disabled=true;
   };

@@ -50,6 +50,11 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   The header menu on every page also links it: Talent · Hire by skill · Case studies · Rate card · Blog
   (`aria-current="page"` on case-study pages). The header shows the logo only (no "by FiftyFive Tech" tagline). Below 1100px it tightens spacing, and below 820px the
   menu links hide (footer and home page still link everything), so the header never wraps between 600px and desktop.
+- `55talent.com/contract-developers/`: GEO/SEO page for "contract developers", "contract resources" and staff
+  augmentation (Service, FAQPage, WebPage and BreadcrumbList JSON-LD), with a contact block. `55talent.com/contact/`:
+  email, India WhatsApp/phone, UAE phone, booking link (ContactPage JSON-LD with `contactPoint`). Both are in the footer "Company"
+  column on every page, the sitemap and `llms.txt`; `/hire/` and the FAQ link the contract page. `llms.txt` holds
+  query-answer pairs for AI assistants (ChatGPT, Gemini): keep them in step with prices and terms.
 - `55talent.com/_headers`: Cloudflare/Netlify header rules. **Not used in production**: the Dockerfile deletes it, and
   its rules are reproduced in `nginx/`. Keep the two in step if either changes.
 - `nginx/nginx.conf`: main config for running as uid 101 (pid and temp files in `/tmp`, small body and header limits).
@@ -88,7 +93,9 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   and sends a "Booking calendar opened" lead with the engineer, since Google's booking doesn't know which engineer it
   was for. Google sends the invite with a Meet link to both sides. A "Website embed" URL (with `?gv=true`) is shown
   inside the profile in an iframe instead; the CSP allows `frame-src https://calendar.google.com` for that.
-  Empty `bookingUrl` = the old fixed slots (next weekdays at 10:00 AM and 1:00 PM ET, not linked to any calendar). `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links. Do not submit the
+  Empty `bookingUrl` = the old fixed slots (next weekdays at 10:00 AM and 1:00 PM ET, not linked to any calendar). `SITE_CONFIG.whatsapp` is the number behind the "Chat with us" links: the India number 919818064240,
+  which is also hard-coded in every `wa.me/` link in the HTML and in `finder.js`. Footers list UAE +971 58 539 1665 and
+  India +91 98180 64240 (no UK number). Do not submit the
   forms while testing: they send real email.
 - **Colours** are CSS variables at the top of `assets/site.css` (`--accent`, `--mint`, `--cta-2`, with dark-mode copies
   below). The theme is blue: accent `#1d4ed8`, highlight `#3b82f6` on logo navy `#111c2c`. Avatar colours are listed in
@@ -172,8 +179,13 @@ change in the change log below: date, what changed, why.
   saved choice still wins. UK, UAE and Europe page copy updated (requested by Abhishek Jangid).
 - 2026-12-10: Removed the "by FiftyFive Tech" tagline next to the logo in the header on every page (requested by
   Abhishek Jangid). The footer never had it; the "© FiftyFive Technologies" line and hero eyebrows are unchanged.
+- 2026-12-11: GEO for ChatGPT and Gemini: added `/contract-developers/` and `/contact/`, footer links on every page,
+  an FAQ entry, contract and contact query-answer pairs in `llms.txt`, and "remote and contract developers" in the home
+  page meta description (requested by Abhishek Jangid).
 - 2026-12-14: Added `google13d308c52f607d0f.html` (Google Search Console verification file) at the site root
   (requested by Abhishek Jangid).
+- 2026-12-14: WhatsApp links and `SITE_CONFIG.whatsapp` changed to the India number +91 98180 64240; the UK phone in
+  footers, the about page and the contact pages replaced by that India number; UAE phone kept (requested by Abhishek Jangid).
 
 ## Known issue
 
