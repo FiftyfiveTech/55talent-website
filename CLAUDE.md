@@ -35,6 +35,8 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 
 - `55talent.com/`: the site root. Every page is `<path>/index.html` (clean URLs such as `/hire/ai-engineers/`).
   `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` sit at the root.
+  `google13d308c52f607d0f.html` at the root is the Google Search Console ownership check: keep it, or Search Console
+  loses verification.
 - `55talent.com/compare/`: comparison hub plus `toptal-alternatives/`, `55talent-vs-toptal/`, `55talent-vs-upwork/`.
   Linked from the footer "Company" column on every page, from `/hire/` and from the USA page.
 - US-focused guides in `55talent.com/blog/`: `hire-developers-from-india-us-guide/`, `india-vs-latin-america-developers/`,
@@ -170,6 +172,8 @@ change in the change log below: date, what changed, why.
   saved choice still wins. UK, UAE and Europe page copy updated (requested by Abhishek Jangid).
 - 2026-12-10: Removed the "by FiftyFive Tech" tagline next to the logo in the header on every page (requested by
   Abhishek Jangid). The footer never had it; the "© FiftyFive Technologies" line and hero eyebrows are unchanged.
+- 2026-12-14: Added `google13d308c52f607d0f.html` (Google Search Console verification file) at the site root
+  (requested by Abhishek Jangid).
 
 ## Known issue
 
