@@ -412,3 +412,5 @@ a.navtab{text-decoration:none;display:inline-block}
 @media (max-width:1100px){.topbar .in{gap:12px}.nav{gap:12px}}
 @media (max-width:940px){.nav{gap:9px}.nav a.navtab{font-size:13px}select.cur{padding:6px 26px 6px 10px;background-position:right 9px center}.nav a.btn-primary{padding:7px 11px!important}}
 @media (max-width:820px){.nav a.navtab{display:none}}
+
+.c-actions .trial-note .wa{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}

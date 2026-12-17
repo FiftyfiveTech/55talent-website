@@ -28,6 +28,7 @@ function portrait(p){
 const POP = ["React","Node.js","Python","Flutter","LLM","RAG","AWS","Kafka"];
 const $ = s=>document.querySelector(s);
 const state = {q:"",cat:"",exp:0,mode:"hr",rate:35,ind:"",geo:"",avail:"",sort:"match"};
+const CALURL=((window.SITE_CONFIG||{}).bookingUrl)||"";
 let unlocked = new Set(), lead = null, active = null, intent = "interview";
 try{ const s=JSON.parse(localStorage.getItem("ft-unlock")||"null"); if(s){unlocked=new Set(s.ids);lead=s.lead;} }catch(e){}
 const save=()=>{try{localStorage.setItem("ft-unlock",JSON.stringify({ids:[...unlocked],lead}))}catch(e){}};
@@ -130,9 +131,9 @@ function render(){
         ${p.certs&&p.certs.length?`<span class="cred"><span class="ci">CERT</span>${esc(p.certs[0])}${p.certs.length>1?` <em>+${p.certs.length-1}</em>`:""}</span>`:""}
       </div>
       <div class="c-actions">
-        <span class="trial-note">80-hr free trial · 1st month ${mon(p.rate,0.8)} (20% off)</span>
-        <button class="btn btn-primary" data-act="interview" data-id="${esc(p.id)}">View project</button>
-        <a class="btn btn-chat" href="https://wa.me/919818064240?text=${encodeURIComponent(`Hi FiftyFive Tech, I'd like to know more about ${p.title} ${p.id}.`)}" target="_blank" rel="noopener">Chat with us</a>
+        <span class="trial-note">80-hr free trial · 1st month ${mon(p.rate,0.8)} (20% off) · <a class="wa" href="https://wa.me/919818064240?text=${encodeURIComponent(`Hi FiftyFive Tech, I'd like to know more about ${p.title} ${p.id}.`)}" target="_blank" rel="noopener">Chat on WhatsApp</a></span>
+        <button class="btn btn-primary" data-act="profile" data-id="${esc(p.id)}">See full profile</button>
+        <a class="btn btn-chat" data-book="${esc(p.id)}" href="${esc(CALURL||"/contact/")}" target="_blank" rel="noopener">Book a free interview</a>
       </div>
     </article>`}).join("");
 }
@@ -160,7 +161,11 @@ function toResults(){const h=$("#count");if(!h)return;const top=h.getBoundingCli
 document.addEventListener("change",e=>{if(e.target.closest(".filters")||e.target.id==="sort")toResults();});
 document.addEventListener("click",e=>{if(e.target.closest(".role")||e.target.closest("#reset"))toResults();});
 
-$("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
+$("#grid").addEventListener("click",e=>{const bk=e.target.closest("[data-book]");
+  if(bk&&/^https:\/\//.test(CALURL)){e.preventDefault();const p=P.find(x=>x.id===bk.dataset.book);
+    if(p) sendLead("Booking calendar opened",{engineer:p.title+" "+p.id,from:"engineer card"});
+    const w=window.open(CALURL,"55talent-booking","width=1000,height=820"); if(!w) location.href=CALURL; return;}
+  const b=e.target.closest("[data-act]");if(!b)return;
   active=P.find(p=>p.id===b.dataset.id); intent=b.dataset.act;
   if(unlocked.has(active.id)&&lead) return openProfile();
   openLead();});
@@ -171,9 +176,10 @@ function closeAll(){$("#leadOverlay").hidden=true;$("#profOverlay").hidden=true;
 
 function openLead(){
   const p=active;
-  $("#leadEyebrow").textContent = intent==="trial"?"80-hour free trial":"View projects";
+  $("#leadEyebrow").textContent = intent==="trial"?"80-hour free trial":"See full profile";
+  $("#leadTitle").textContent = `See ${p.first}'s projects, skills and rates`;
   $("#leadIntent").innerHTML = `<div class="avatar photo" style="width:44px;height:44px">${portrait(p)}</div>
-    <div><b>${esc(p.title)}</b> · ${p.exp} yrs · <span class="mono">${hr(p.rate)}/hr</span><br><span class="note">${intent==="trial"?"First 80 hours free, no commitment":"30-minute video interview"}</span></div>`;
+    <div><b>${esc(p.title)}</b> · ${p.exp} yrs · <span class="mono">${hr(p.rate)}/hr</span><br><span class="note">${intent==="trial"?"First 80 hours free, no commitment":"Full project history · free 80-hour trial"}</span></div>`;
   if(lead){$("#lName").value=lead.name;$("#lEmail").value=lead.email;$("#lPhone").value=lead.phone;$("#lCompany").value=lead.company||"";}
   document.querySelectorAll(".err").forEach(x=>x.textContent="");
   $("#leadOverlay").hidden=false; setTimeout(()=>$("#lName").focus(),50);
@@ -184,8 +190,7 @@ $("#leadForm").addEventListener("submit",e=>{
   const errs={};
   if(v.name.length<2) errs.lName="Enter your full name.";
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) errs.lEmail="Enter a valid email, like name@company.com.";
-  if(v.phone.replace(/\D/g,"").length<8) errs.lPhone="Enter a mobile number with country code.";
-  if(v.notes.length<10) errs.lNotes="Add a line about the project so we can prepare.";
+  if(v.phone && v.phone.replace(/\D/g,"").length<8) errs.lPhone="Enter a mobile number with country code, or leave it empty.";
   document.querySelectorAll(".err").forEach(x=>x.textContent=errs[x.dataset.err]||"");
   if(Object.keys(errs).length) return;
   lead=v; unlocked.add(active.id); save(); sendLead("Profile request",{engineer:active.title+" "+active.id});
@@ -272,7 +277,7 @@ function openProfileNow(){
     const ref="MR-"+Math.random().toString(36).slice(2,7).toUpperCase(); sendLead("Call booked",{engineer:p.title+" "+p.id,slot:pick.day+" "+pick.t+" ET",ref});
     $("#bookSec").innerHTML=`<div class="done"><div class="tick">✓</div>
       <h3 style="font-size:20px">Call booked</h3>
-      <p style="margin:0;max-width:46ch">Call with ${esc(p.first)} on <b>${pick.day} at ${pick.t} ET</b>. We'll confirm with ${esc(lead.name.split(" ")[0])} at <b>${esc(lead.email)}</b> and ${esc(lead.phone)}.</p>
+      <p style="margin:0;max-width:46ch">Call with ${esc(p.first)} on <b>${pick.day} at ${pick.t} ET</b>. We'll confirm with ${esc(lead.name.split(" ")[0])} at <b>${esc(lead.email)}</b> ${lead.phone?` and ${esc(lead.phone)}`:""}.</p>
       <span class="ref">${ref}</span>
       <a class="btn btn-primary" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/919818064240?text=${encodeURIComponent(`Call request ${ref}: ${lead.name}${lead.company?" ("+lead.company+")":""}, ${lead.email}, ${lead.phone}. Engineer ${p.title} ${p.id}, ${pick.day} ${pick.t} ET. Notes: ${lead.notes||"-"}`)}">Send to our team on WhatsApp</a>
       <span class="note">Sends your request instantly so we can confirm the slot.</span></div>`;
@@ -288,5 +293,5 @@ if(location.hash==="#rate-card") location.replace("/rate-card/");
   if(role&&CATS.includes(role)){state.cat=role;}
   if(q){state.q=q.trim();$("#q").value=state.q;syncChips();}
   if(q||role){render();}
-  if(id){const p=P.find(x=>x.id===id); if(p){active=p;intent="interview"; if(unlocked.has(p.id)&&lead) openProfile(); else openLead();}}
+  if(id){const p=P.find(x=>x.id===id); if(p){active=p;intent="profile"; if(unlocked.has(p.id)&&lead) openProfile(); else openLead();}}
 })();

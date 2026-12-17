@@ -113,6 +113,11 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   "java developer"), then others who list the skill.
 - Skill lists on cards are de-duplicated by `uniqL()` in `finder.js`, which treats spellings such as "React", "React JS"
   and "React.js" as one skill (lowercase, punctuation and a trailing "js" ignored). The pre-rendered cards use the same rule.
+- **Visitor journey** (2026-12-17): each engineer card has two buttons, **See full profile** (`data-act="profile"`, opens
+  the short lead form, then the profile) and **Book a free interview** (`data-book`, opens `SITE_CONFIG.bookingUrl` in a
+  pop-up; on role and region pages a plain link to the calendar), plus a "Chat on WhatsApp" link in the trial line.
+  The lead form needs only **name and work email**; company, mobile and "What do you need?" are optional (mobile is
+  checked only if filled in). Home headline: "Hire vetted engineers from India. Pay only after 80 hours."
 - The "unlock profile" gate (`localStorage["ft-unlock"]`) is client-side only. All profile data is public in the
   JSON and JS files; it is not an access control.
 
@@ -205,6 +210,9 @@ change in the change log below: date, what changed, why.
 - 2026-12-17: Rewrote all 53 engineer titles, top tags and intros with in-demand keywords and seniority, in
   `profiles.js` and the pre-rendered cards on the home, role and region pages; fixed wrong intros (FT-2043, FT-2048,
   FT-2014); `uniqL()` now merges spelling variants of the same skill (requested by Abhishek Jangid).
+- 2026-12-17: Lead journey: lead form cut to name + work email (mobile and notes optional), card buttons renamed to
+  "See full profile" and "Book a free interview" (calendar) on every page, WhatsApp moved to a link in the trial
+  line, clearer home headline (requested by Abhishek Jangid).
 
 ## Known issue
 
