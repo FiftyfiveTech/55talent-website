@@ -111,6 +111,8 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   "react node" shows only engineers with both. Popular chips add words to the same query (`words()`), so they narrow results.
   With "Best match" sorting, engineers whose job title matches every search word come first (e.g. Java Developers for
   "java developer"), then others who list the skill.
+- Skill lists on cards are de-duplicated by `uniqL()` in `finder.js`, which treats spellings such as "React", "React JS"
+  and "React.js" as one skill (lowercase, punctuation and a trailing "js" ignored). The pre-rendered cards use the same rule.
 - The "unlock profile" gate (`localStorage["ft-unlock"]`) is client-side only. All profile data is public in the
   JSON and JS files; it is not an access control.
 
@@ -125,6 +127,10 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 - **Profiles**: changing an engineer means `profiles.js`, `profiles-detail.json`, the pre-rendered cards in
   `index.html`, and counts in page copy and `llms.txt`. Per `LAUNCH-GUIDE.md`, the site is regenerated as a whole
   from the resource sheet rather than edited by hand.
+  Titles, top tags and intros were rewritten for SEO on 2026-12-17 (keyword titles with seniority: Lead 9+ yrs, Senior
+  5–8; in-demand skills first; one intro pattern: role, years, industries, client countries with the USA first, core
+  stack, strengths backed by the data). The rules are in `profiles_suggest.py` (kept outside the repo); a regeneration
+  from the resource sheet would undo them unless the sheet carries the same titles, tags and intros.
   Availability: every engineer is set to `"avail":"now"` ("Available now") in `profiles.js` and the pre-rendered
   cards, at Abhishek's request (2026-12-07), because the sheet's Availability column is mostly empty. A regeneration
   from the sheet would turn them back to "Ask for availability" unless the sheet is filled in or this rule is kept.
@@ -196,6 +202,9 @@ change in the change log below: date, what changed, why.
 - 2026-12-14: Deepened the .NET, Flutter, React Native and Android role pages (closest to Google page 1 in Search
   Console): US cost vs BLS section, "for US teams" section, 4 US FAQs each, FAQPage JSON-LD, duplicate FAQ removed
   (requested by Abhishek Jangid).
+- 2026-12-17: Rewrote all 53 engineer titles, top tags and intros with in-demand keywords and seniority, in
+  `profiles.js` and the pre-rendered cards on the home, role and region pages; fixed wrong intros (FT-2043, FT-2048,
+  FT-2014); `uniqL()` now merges spelling variants of the same skill (requested by Abhishek Jangid).
 
 ## Known issue
 

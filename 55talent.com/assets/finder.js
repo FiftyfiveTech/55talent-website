@@ -12,7 +12,7 @@ const HRS = 160;
 const DATA = window.FT_DATA||{profiles:[]};
 const TIERS=[{min:10,rate:35,label:"10+ yrs"},{min:7,rate:30,label:"7–10 yrs"},{min:5,rate:25,label:"5–7 yrs"},{min:0,rate:19,label:"3–5 yrs"}];
 const rateFor=e=>TIERS.find(t=>e>=t.min).rate;
-const uniqL=a=>{const s=new Set();return a.filter(x=>{const k=String(x).toLowerCase();if(!x||s.has(k))return false;s.add(k);return true;});};
+const uniqL=a=>{const s=new Set();return a.filter(x=>{const k=String(x).toLowerCase().replace(/[^a-z0-9+#]/g,"").replace(/(.)js$/,"$1");if(!x||s.has(k))return false;s.add(k);return true;});};
 const P=(DATA.profiles||[]).filter(p=>!p.hidden).map(p=>Object.assign({},p,{last:p.last||"",ind:p.ind||[],geo:p.geo||[],certs:p.certs||[],projects:p.projects||[],
   tech:p.tech||[],ai:p.ai||[],prac:p.prac||[],tags:p.tags||[],skills:uniqL([...(p.tags||[]),...(p.tech||[]),...(p.ai||[])]),rate:(+p.rateOverride>0?+p.rateOverride:rateFor(+p.exp||0))}));
 const CATS=[...new Set(["AI Engineer","Data Scientist","Data Engineer","Full-stack Developer","Back-end Developer","Front-end Developer","Mobile App Developer","DevOps Engineer","QA Automation Engineer",...P.map(p=>p.cat)])].filter(c=>P.some(p=>p.cat===c));
