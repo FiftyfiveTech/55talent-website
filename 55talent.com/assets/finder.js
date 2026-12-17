@@ -102,8 +102,9 @@ function render(){
   const so=state.sort;
   list.sort((a,b)=> so==="rateAsc"?a.p.rate-b.p.rate : so==="rateDesc"?b.p.rate-a.p.rate : so==="exp"?b.p.exp-a.p.exp : (b.s-a.s)||(b.h-a.h)||(CATS.indexOf(a.p.cat)-CATS.indexOf(b.p.cat))||(b.p.exp-a.p.exp));
   $("#count").textContent = `${list.length} ${state.cat?state.cat+(list.length===1?"":"s"):"engineer"+(list.length===1?"":"s")}${state.q?` for “${state.q}”`:""}`;
-  const g=$("#grid");
-  if(!list.length){g.innerHTML=`<div class="empty"><h3 style="font-size:18px;color:var(--ink)">No engineers match these filters</h3><p>Raise the rate limit or clear a filter. Or send us your requirement and we'll shortlist within 24 hours.</p><button class="btn btn-primary" onclick="resetAll()">Clear filters</button></div>`;return;}
+  const g=$("#grid"); const sl=$("#shortlist"); if(sl&&sl.parentNode) sl.parentNode.removeChild(sl);
+  const placeSL=()=>{if(!sl)return;const cards=g.querySelectorAll("article.card");g.insertBefore(sl,cards.length>6?cards[6]:null);};
+  if(!list.length){g.innerHTML=`<div class="empty"><h3 style="font-size:18px;color:var(--ink)">No engineers match these filters</h3><p>Raise the rate limit or clear a filter. Or send us your requirement and we'll shortlist within 24 hours.</p><button class="btn btn-primary" onclick="resetAll()">Clear filters</button></div>`;placeSL();return;}
   g.innerHTML=list.map(({p})=>{
     const open=unlocked.has(p.id);
     const name= open? `${p.first} ${p.last}`.trim() : `${p.first}${p.last?" "+p.last[0]+".":""}`;
@@ -135,7 +136,7 @@ function render(){
         <button class="btn btn-primary" data-act="profile" data-id="${esc(p.id)}">See full profile</button>
         <a class="btn btn-chat" data-book="${esc(p.id)}" href="${esc(CALURL||"/contact/")}" target="_blank" rel="noopener">Book a free interview</a>
       </div>
-    </article>`}).join("");
+    </article>`}).join(""); placeSL();
 }
 
 function syncRate(){
@@ -295,3 +296,10 @@ if(location.hash==="#rate-card") location.replace("/rate-card/");
   if(q||role){render();}
   if(id){const p=P.find(x=>x.id===id); if(p){active=p;intent="profile"; if(unlocked.has(p.id)&&lead) openProfile(); else openLead();}}
 })();
+
+// Header "Find talent" links to /#find: scroll to the search box and put the cursor in it (also when already on this page).
+function goFind(){if(location.hash!=="#find")return;const q=$("#q");if(!q)return;
+  q.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+  q.focus({preventScroll:true});history.replaceState(null,"",location.pathname+location.search);}
+addEventListener("hashchange",goFind); goFind();
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="/#find"]');if(a&&location.pathname==="/"){e.preventDefault();location.hash="find";goFind();}});

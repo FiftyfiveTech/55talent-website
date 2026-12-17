@@ -85,7 +85,7 @@ Open the site in a browser with the console visible to catch Content-Security-Po
 - **Leads**: `finder.js` (`sendLead`) POSTs to `SITE_CONFIG.leadEndpoint` in `assets/config.js` (FormSubmit, which
   emails the sales inbox) as `FormData` (multipart), a simple cross-site request with no CORS preflight, so every
   browser delivers it. If FormSubmit does not accept a lead, a warning is logged to the browser console. Lead types:
-  "Profile request" (lead form), "Booking calendar opened" (Google Calendar booking) and "Call booked" (old fixed slots). A returning visitor who already unlocked an
+  "Shortlist request" (shortlist form), "Profile request" (lead form), "Booking calendar opened" (Google Calendar booking) and "Call booked" (old fixed slots). A returning visitor who already unlocked an
   engineer skips the form, so no new "Profile request" is sent for that engineer. The self-contained previews made for
   review have lead sending switched off.
 - **Booking calls**: `SITE_CONFIG.bookingUrl` in `config.js` is Abhishek's Google Calendar appointment-schedule page
@@ -118,6 +118,15 @@ Open the site in a browser with the console visible to catch Content-Security-Po
   pop-up; on role and region pages a plain link to the calendar), plus a "Chat on WhatsApp" link in the trial line.
   The lead form needs only **name and work email**; company, mobile and "What do you need?" are optional (mobile is
   checked only if filled in). Home headline: "Hire vetted engineers from India. Pay only after 80 hours."
+- **Shortlist form** ("Not sure who to pick?", `section#shortlist` with `form.shortlist`, handled by
+  `assets/shortlist.js`): role or skills + work email (+ optional start date/team size, hidden `_honey` spam trap); sends
+  a "Shortlist request" lead to `SITE_CONFIG.leadEndpoint` and promises 3 matching profiles within one business day.
+  On the home page it sits in the results grid after the 6th card (`render()` in `finder.js` detaches and re-inserts
+  it); on the 23 role pages, 4 country pages and `/contract-developers/` it sits just above the FAQ.
+- **Header "Book a call"** (`a.hdr-book`, every page) links to the Google Calendar booking page; hidden below 600px.
+  Between 821 and 960px the "Find talent" button hides instead (the "Talent" menu link goes to the same page).
+  "Find talent" links to `/#find`: `goFind()` in `finder.js` scrolls to the search box and focuses it, then clears the hash
+  (also when the visitor is already on the home page).
 - The "unlock profile" gate (`localStorage["ft-unlock"]`) is client-side only. All profile data is public in the
   JSON and JS files; it is not an access control.
 
@@ -213,6 +222,9 @@ change in the change log below: date, what changed, why.
 - 2026-12-17: Lead journey: lead form cut to name + work email (mobile and notes optional), card buttons renamed to
   "See full profile" and "Book a free interview" (calendar) on every page, WhatsApp moved to a link in the trial
   line, clearer home headline (requested by Abhishek Jangid).
+- 2026-12-17: Added the "Get 3 profiles" shortlist form (home results, role, country and contract pages) and a
+  "Book a call" button in the header of every page; header "Find talent" now jumps to the search box (requested by
+  Abhishek Jangid).
 
 ## Known issue
 
